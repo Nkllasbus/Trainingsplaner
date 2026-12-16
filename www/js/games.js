@@ -1,5 +1,5 @@
 // Spiele der eigenen Mannschaft: Suche mit KI, Import einer Kalenderdatei (.ics), Prüfung der Daten.
-import {KI_URL} from "./config.js";
+import {KI_URL,viaServer} from "./config.js";
 export const TEAMS=["1. Mannschaft","2. Mannschaft","3. Mannschaft","U19","U17","U15","U13","Frauen","Juniorinnen"];
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const err=code=>Object.assign(new Error(code),{code});
@@ -24,7 +24,7 @@ h: true bei Heimspiel, false bei Auswärtsspiel.`;
 export const normFound=r=>({verein:String(r?.verein||"").slice(0,80),liga:String(r?.liga||"").slice(0,80),spiele:cleanGames(r?.spiele,true)});
 export async function findGames(T){
  const day=iso(new Date());
- if(KI_URL){let r;try{r=await fetch(KI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"spiele",team:T,day})})}catch{throw err("offline")}
+ if(viaServer()){let r;try{r=await fetch(KI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"spiele",team:T,day})})}catch{throw err(navigator.onLine?"no_server":"offline")}
   if(r.status==429)throw err("rate_limited");const o=await r.json().catch(()=>null);if(!r.ok||!o)throw err("server");return normFound(o)}
  const s=await window.claude?.use?.("sample");if(!s)throw err("no_ai");
  if(!(await s.limits?.())?.webSearch)throw err("no_web");

@@ -1,5 +1,5 @@
 // Holt einen Plan von der KI. In Claude direkt, in der App über den eigenen Server.
-import {KI_URL} from "./config.js";
+import {KI_URL,viaServer} from "./config.js";
 import {D} from "./data.js";
 import {norm,check} from "./rules.js";
 import {prompt} from "./prompt.js";
@@ -20,9 +20,9 @@ export async function planLoop(ask,F,wish,plan,fb,say=()=>{}){
  return{plan:P,fixes:n,cut,rest:bad};
 }
 export async function makePlan(F,wish,plan,fb,say){
- if(KI_URL){
+ if(viaServer()){
   say("Claude plant deine Woche …");
-  let r;try{r=await fetch(KI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({form:F,wish,plan,fb})})}catch{throw err("offline")}
+  let r;try{r=await fetch(KI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({form:F,wish,plan,fb})})}catch{throw err(navigator.onLine?"no_server":"offline")}
   if(r.status==429)throw err("rate_limited");
   const o=await r.json().catch(()=>null);if(!r.ok||!o)throw err(o?.error||"server");
   // Auch Antworten vom eigenen Server noch einmal prüfen

@@ -11,7 +11,9 @@
 ## KI-Server
 1. Im Ordner `server`: `npx wrangler login`, dann `npx wrangler kv namespace create LIMIT` und die id in `wrangler.toml` eintragen
 2. `npx wrangler secret put ANTHROPIC_API_KEY`
-3. `npx wrangler deploy`, die Adresse in `www/js/config.js` bei `KI_URL` eintragen
+3. `npx wrangler deploy`, die Adresse muss zu `KI_URL` in `www/js/config.js` passen
+
+Oder ohne Terminal: `server/worker-fertig.js` im Cloudflare-Dashboard einfügen (wird mit `npm run worker` erzeugt)
 
 ## App bauen
 `npm install`, `npx cap add ios` und/oder `npx cap add android`, danach nach jeder Änderung `npx cap sync`.
