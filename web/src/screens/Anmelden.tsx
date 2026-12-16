@@ -11,7 +11,7 @@ import { federWeich } from "../ui/bewegung";
 export function AppIcon({ groesse = 96 }: { groesse?: number }) {
   return (
     <div style={{ width: groesse, height: groesse, borderRadius: groesse * 0.225, display: "grid", placeItems: "center", color: "#fff",
-      background: "linear-gradient(160deg, #34c759 0%, #0a8f3c 100%)", boxShadow: "0 10px 30px rgba(52,199,89,.35)" }}>
+      background: "linear-gradient(160deg, #7273d6 0%, #4a4ba3 100%)", boxShadow: "0 12px 30px rgba(90,91,184,.35)" }}>
       <Ball width={groesse * 0.58} height={groesse * 0.58} />
     </div>
   );
