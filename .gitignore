@@ -1,3 +1,8 @@
 node_modules/
-ios/
-android/
+web/dist/
+functions/venv/
+__pycache__/
+ausgabe/
+.firebase/
+*.log
+.env*

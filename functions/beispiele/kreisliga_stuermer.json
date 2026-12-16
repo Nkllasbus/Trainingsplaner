@@ -1,0 +1,13 @@
+{
+  "spieler_id": "123",
+  "alter": 24,
+  "liga": "Kreisliga",
+  "position": "Stürmer",
+  "ziel": "Schnelligkeit verbessern, vor allem Antritt auf den ersten Metern",
+  "trainingstage_pro_woche": 2,
+  "dauer_pro_einheit_min": 45,
+  "equipment": ["Hütchen", "Minibands"],
+  "verletzungen": [],
+  "spieltag": "Sonntag",
+  "mannschaftstraining_tage": ["Dienstag", "Donnerstag"]
+}

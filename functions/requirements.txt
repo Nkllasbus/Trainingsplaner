@@ -1,0 +1,4 @@
+firebase-functions>=0.7
+firebase-admin>=7
+anthropic>=2.21
+pydantic>=2

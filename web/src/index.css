@@ -1,0 +1,76 @@
+:root {
+  --gruen: #0f7a3d; --gruen-dunkel: #0a5a2d; --gruen-hell: #e6f4ec;
+  --text: #16211b; --grau: #5d6b63; --linie: #dfe6e2; --hinter: #f4f7f5; --weiss: #fff;
+  --radius: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text); background: var(--hinter);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, h4 { margin: 0 0 .4em; line-height: 1.2; }
+p { line-height: 1.5; margin: 0 0 .6em; }
+
+.app { min-height: 100dvh; display: flex; flex-direction: column; }
+/* safe-area: wichtig, wenn die Webseite später als App auf dem iPhone läuft */
+.kopf { background: var(--gruen); color: #fff; padding: calc(18px + env(safe-area-inset-top)) 20px 18px; }
+.kopf h1 { font-size: 1.35rem; }
+.kopf p { margin: 0; opacity: .85; font-size: .9rem; }
+.inhalt { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 16px calc(96px + env(safe-area-inset-bottom)); }
+
+.karte { background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+
+/* Formular */
+.formular label, .formular fieldset { display: block; margin-bottom: 14px; font-weight: 600; font-size: .92rem; border: 0; padding: 0; }
+.formular legend { padding: 0; margin-bottom: 6px; }
+.formular small { display: block; font-weight: 400; color: var(--grau); margin-top: 4px; }
+input, select, textarea { display: block; width: 100%; margin-top: 6px; padding: 12px; font: inherit; font-weight: 400; font-size: 16px;
+  border: 1px solid var(--linie); border-radius: 10px; background: #fff; color: var(--text); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--gruen); border-color: transparent; }
+.zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--linie); background: #fff; font: inherit; font-size: .88rem; cursor: pointer; }
+.chip.an { background: var(--gruen); border-color: var(--gruen); color: #fff; }
+.haupt { width: 100%; padding: 15px; font: inherit; font-weight: 700; font-size: 1rem; color: #fff; background: var(--gruen);
+  border: 0; border-radius: 12px; cursor: pointer; }
+.haupt:disabled { opacity: .6; }
+.hinweis { color: var(--grau); font-size: .85rem; }
+
+/* Laden */
+.laden { text-align: center; padding: 36px 18px; }
+.spinner { width: 40px; height: 40px; margin: 0 auto 16px; border-radius: 50%; border: 4px solid var(--gruen-hell); border-top-color: var(--gruen); animation: drehen 1s linear infinite; }
+@keyframes drehen { to { transform: rotate(360deg); } }
+.fortschritt { font-weight: 600; color: var(--gruen); }
+.fehler { border-color: #e8b4b4; background: #fff5f5; }
+
+/* Plan */
+.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; color: var(--gruen); font-weight: 700; }
+.woche h3 { margin: 22px 4px 10px; }
+.woche h3 span { display: block; font-size: .9rem; font-weight: 400; color: var(--grau); }
+.einheit summary { cursor: pointer; font-size: 1.02rem; padding: 2px 0; }
+.einheit[open] summary { margin-bottom: 12px; }
+.aufwaermen { background: var(--hinter); padding: 10px 12px; border-radius: 10px; font-size: .92rem; }
+.uebung { border-top: 1px solid var(--linie); padding: 14px 0 4px; }
+.uebung-kopf { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.uebung h4 { font-size: 1rem; }
+.dosis { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 8px; font-size: .9rem; }
+.dosis span { background: var(--gruen-hell); padding: 4px 10px; border-radius: 8px; }
+.warum { font-size: .9rem; color: var(--grau); }
+.quelle { font-size: .85rem; color: var(--gruen-dunkel); word-break: break-word; }
+.badge { white-space: nowrap; font-size: .72rem; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+.badge.gruen { background: var(--gruen-hell); color: var(--gruen-dunkel); }
+.badge.gelb { background: #fff4d6; color: #7a5a00; }
+.badge.grau { background: #eceeed; color: var(--grau); }
+.hinweis-box { margin-top: 10px; padding: 10px 12px; background: #fff8e6; border-radius: 10px; font-size: .9rem; }
+
+/* Liste */
+.liste { list-style: none; margin: 0; padding: 0; }
+.listeneintrag { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.listeneintrag small { color: var(--grau); }
+.status { white-space: nowrap; font-size: .85rem; }
+
+/* Untere Navigation (wie in einer App) */
+.tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #fff; border-top: 1px solid var(--linie); padding-bottom: env(safe-area-inset-bottom); }
+.tabs button { flex: 1; padding: 10px 0 12px; border: 0; background: none; font: inherit; font-size: 1.2rem; color: var(--grau); cursor: pointer; }
+.tabs button span { display: block; font-size: .75rem; margin-top: 2px; }
+.tabs button.aktiv { color: var(--gruen); font-weight: 700; }
