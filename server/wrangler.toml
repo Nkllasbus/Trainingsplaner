@@ -1,0 +1,9 @@
+name = "trainingsplaner-ki"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+[vars]
+ALLOWED_ORIGIN = "https://nkllasbus.github.io"
+# Nach "npx wrangler kv namespace create LIMIT" die id hier eintragen:
+# [[kv_namespaces]]
+# binding = "LIMIT"
+# id = "..."
