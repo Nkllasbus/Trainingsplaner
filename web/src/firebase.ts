@@ -1,40 +1,36 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, onAuthStateChanged, signInAnonymously, type User } from "firebase/auth";
 import {
-  addDoc, collection, doc, getFirestore, limit, onSnapshot, orderBy, query, serverTimestamp, where,
+  addDoc, collection, deleteDoc, doc, getFirestore, limit, onSnapshot, orderBy, query, serverTimestamp,
 } from "firebase/firestore";
 import { firebaseConfig } from "./firebase-config";
-import type { Anfrage, SpielerProfil } from "./types";
+import type { GespeicherterPlan, Ergebnis, SpielerProfil } from "./types";
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 const db = getFirestore(app);
 
-/** Meldet den Nutzer an (vorerst anonym, später z. B. E-Mail/Google). */
+/** Meldet den Nutzer an (vorerst anonym; später einfach E-Mail/Google ergänzen). */
 export function beimAnmelden(callback: (user: User | null) => void) {
-  const stop = onAuthStateChanged(auth, (user) => {
+  return onAuthStateChanged(auth, (user) => {
     if (!user) signInAnonymously(auth).catch((e) => console.error(e));
     callback(user);
   });
-  return stop;
 }
 
-/** Legt eine neue Anfrage an. Die Cloud Function startet dann automatisch. */
-export async function anfrageSenden(uid: string, profil: SpielerProfil, wochen: number) {
-  const ref = await addDoc(collection(db, "anfragen"), {
-    uid, profil, wochen, status: "neu", erstellt: serverTimestamp(),
-  });
+// Pläne liegen unter nutzer/{uid}/plaene/{id}: jeder sieht nur seine eigenen.
+const plaeneVon = (uid: string) => collection(db, "nutzer", uid, "plaene");
+
+export async function planSpeichern(uid: string, profil: SpielerProfil, wochen: number, ergebnis: Ergebnis) {
+  const ref = await addDoc(plaeneVon(uid), { profil, wochen, ergebnis, erstellt: serverTimestamp() });
   return ref.id;
 }
 
-/** Live-Updates einer einzelnen Anfrage (Fortschritt, Ergebnis). */
-export function anfrageBeobachten(id: string, callback: (a: Anfrage | null) => void) {
-  return onSnapshot(doc(db, "anfragen", id), (snap) =>
-    callback(snap.exists() ? ({ id: snap.id, ...snap.data() } as Anfrage) : null));
+export function meinePlaeneBeobachten(uid: string, callback: (liste: GespeicherterPlan[]) => void) {
+  const q = query(plaeneVon(uid), orderBy("erstellt", "desc"), limit(50));
+  return onSnapshot(q, (snap) => callback(snap.docs.map((d) => ({ id: d.id, ...d.data() }) as GespeicherterPlan)));
 }
 
-/** Live-Liste aller Anfragen des Nutzers. */
-export function meineAnfragenBeobachten(uid: string, callback: (liste: Anfrage[]) => void) {
-  const q = query(collection(db, "anfragen"), where("uid", "==", uid), orderBy("erstellt", "desc"), limit(30));
-  return onSnapshot(q, (snap) => callback(snap.docs.map((d) => ({ id: d.id, ...d.data() }) as Anfrage)));
+export function planLoeschen(uid: string, id: string) {
+  return deleteDoc(doc(db, "nutzer", uid, "plaene", id));
 }

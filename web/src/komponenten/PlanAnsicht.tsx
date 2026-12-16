@@ -1,24 +1,21 @@
-import type { Anfrage } from "../types";
+import type { GespeicherterPlan } from "../types";
 
 const EVIDENZ_FARBE: Record<string, string> = { stark: "gruen", mittel: "gelb", schwach: "grau" };
 
-export function PlanAnsicht({ anfrage }: { anfrage: Anfrage }) {
-  if (anfrage.status === "neu" || anfrage.status === "laeuft") {
-    return (
-      <div className="karte laden">
-        <div className="spinner" aria-hidden />
-        <h2>Dein Plan wird erstellt</h2>
-        <p className="fortschritt">{anfrage.fortschritt ?? "Warte auf Start …"}</p>
-        <p className="hinweis">Du kannst die Seite schließen. Der Plan erscheint später unter „Meine Pläne“.</p>
-      </div>
-    );
-  }
-  if (anfrage.status === "fehler" || !anfrage.ergebnis) {
-    return <div className="karte fehler"><h2>Das hat nicht geklappt</h2><p>{anfrage.fehler ?? "Unbekannter Fehler"}</p></div>;
-  }
+export function Laden({ fortschritt }: { fortschritt: string }) {
+  return (
+    <div className="karte laden">
+      <div className="spinner" aria-hidden />
+      <h2>Dein Plan wird erstellt</h2>
+      <p className="fortschritt">{fortschritt}</p>
+      <p className="hinweis">Das dauert 2–5 Minuten. Bitte lass diese Seite so lange geöffnet.</p>
+    </div>
+  );
+}
 
-  const { plan, quellen_warnungen } = anfrage.ergebnis;
-  const { profil } = anfrage;
+export function PlanAnsicht({ eintrag, onLoeschen }: { eintrag: GespeicherterPlan; onLoeschen?: () => void }) {
+  const { profil } = eintrag;
+  const { plan, quellen_warnungen } = eintrag.ergebnis;
   return (
     <article className="plan">
       <header className="karte">
@@ -65,6 +62,7 @@ export function PlanAnsicht({ anfrage }: { anfrage: Anfrage }) {
         {quellen_warnungen.length > 0 && (
           <p className="hinweis">⚠️ {quellen_warnungen.length} Quelle(n) konnten nicht automatisch verifiziert werden.</p>
         )}
+        {onLoeschen && <button className="link-knopf" onClick={onLoeschen}>Plan löschen</button>}
       </section>
     </article>
   );

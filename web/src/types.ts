@@ -1,4 +1,4 @@
-// Spiegeln die Datenmodelle aus functions/modelle.py
+// Spiegeln den Aufbau aus worker/src/schema.ts
 export interface SpielerProfil {
   alter: number;
   liga: string;
@@ -35,18 +35,16 @@ export interface Trainingsplan {
   sicherheitshinweise: string;
 }
 
-export interface Anfrage {
+export interface Ergebnis {
+  plan: Trainingsplan;
+  gefundene_quellen: string[];
+  quellen_warnungen: string[];
+}
+
+export interface GespeicherterPlan {
   id: string;
-  uid: string;
   profil: SpielerProfil;
   wochen: number;
-  status: "neu" | "laeuft" | "fertig" | "fehler";
-  fortschritt?: string;
-  fehler?: string;
+  ergebnis: Ergebnis;
   erstellt?: { toDate(): Date };
-  ergebnis?: {
-    plan: Trainingsplan;
-    gefundene_quellen: string[];
-    quellen_warnungen: string[];
-  };
 }

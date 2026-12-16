@@ -1,32 +1,35 @@
 # Trainingsplan-Coach
 
-Webseite + KI-Agent auf Firebase: Fußballer geben ihr Profil ein (Liga, Position, Ziel, Zeit, Equipment) und bekommen einen
-individuellen Trainingsplan, bei dem jede Übung mit einer wissenschaftlichen Studie belegt ist.
+Fußballer geben ihr Profil ein (Liga, Position, Ziel, Zeit, Equipment) und bekommen einen individuellen
+Trainingsplan. Jede Übung ist mit einer wissenschaftlichen Studie belegt.
+
+Alles läuft in kostenlosen Tarifen. Bezahlt werden nur die Claude-API-Aufrufe.
 
 ## Aufbau
 ```
-fussball-agent/
-├── web/                  Webseite (React). Läuft auf Firebase Hosting, später per Capacitor als App
-│   └── src/
-│       ├── firebase-config.ts   <- hier kommen deine Firebase-Daten rein
-│       ├── App.tsx              Seitenaufbau + Navigation
-│       └── komponenten/         Formular, Plan-Ansicht, "Meine Pläne"
-├── functions/            Der KI-Agent (Python, Firebase Cloud Function)
-│   ├── main.py           startet automatisch bei neuer Anfrage in Firestore
-│   ├── agent.py          Recherche + Planerstellung mit Claude
-│   ├── modelle.py        Spielerprofil + Trainingsplan
-│   └── test_lokal.py     optional: Agent ohne Firebase testen
-├── firestore.rules       Sicherheitsregeln der Datenbank
-└── firebase.json         Firebase-Einstellungen
+web/        Webseite (React). Läuft auf GitHub Pages, später per Capacitor als App
+  src/firebase-config.ts   Firebase-Zugangsdaten (nicht geheim)
+  src/config.ts            Adresse des KI-Servers (Cloudflare Worker)
+  src/komponenten/         Formular, Plan-Ansicht, "Meine Pläne"
+worker/     KI-Server (Cloudflare Worker): prüft Anmeldung, Tageslimit, startet den Agenten
+  src/agent.ts             Agent: Studien recherchieren -> Plan erstellen -> Quellen prüfen
+  src/prompts.ts           Regeln für den Agenten (z. B. Niveau je Liga)
+  wrangler.toml            Worker-Einstellungen (Limit, erlaubte Webseiten, KV-ID)
+firestore.rules            Sicherheitsregeln der Datenbank (in der Firebase Console einfügen)
 ```
 
-## So funktioniert es
-1. Die Webseite legt in Firestore ein Dokument `anfragen/{id}` mit dem Spielerprofil an (`status: "neu"`).
-2. Die Cloud Function `plan_erstellen` startet automatisch, recherchiert Studien, erstellt den Plan
-   und schreibt den Fortschritt und das Ergebnis in dasselbe Dokument.
-3. Die Webseite zeigt alles live an. Eine spätere App nutzt genau denselben Weg.
+## Ablauf
+1. Die Webseite meldet den Nutzer bei Firebase an (anonym).
+2. Sie schickt das Profil mit dem Anmelde-Token an den Worker.
+3. Der Worker prüft Token und Tageslimit, ruft Claude auf (Websuche nur auf wissenschaftlichen Seiten)
+   und meldet den Fortschritt live zurück.
+4. Die Webseite speichert den fertigen Plan in Firestore unter `nutzer/{uid}/plaene`.
 
-## Schutz
-- Der Claude-API-Schlüssel liegt nur im Firebase Secret Manager (`ANTHROPIC_API_KEY`).
-- Jeder Nutzer sieht nur seine eigenen Pläne (siehe `firestore.rules`).
-- Maximal 3 Pläne pro Nutzer und 24 Stunden (`MAX_PLAENE_PRO_TAG` in `functions/main.py`).
+## Kostenlos-Tarife
+- Firebase Spark: Anmeldung + Firestore (50.000 Lesezugriffe/Tag)
+- Cloudflare Workers Free: 100.000 Anfragen/Tag, KV für das Tageslimit
+- GitHub Pages: Webseite
+
+## Veröffentlichen
+- Webseite: automatisch bei jeder Änderung in `web/` (GitHub Actions -> GitHub Pages)
+- Worker: automatisch, wenn der Worker in Cloudflare mit diesem Repository verbunden ist (Root: `worker`)

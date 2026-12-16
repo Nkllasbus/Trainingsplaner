@@ -1,0 +1,21 @@
+name = "trainingsplaner"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Firebase-Projekt (für die Prüfung der Anmeldung)
+FIREBASE_PROJECT_ID = "trainingsplaner-d1884"
+# Webseiten, die den Worker aufrufen dürfen (durch Komma getrennt)
+ALLOWED_ORIGINS = "https://nkllasbus.github.io,http://localhost:5173"
+# Pläne pro Nutzer und Tag (schützt deine API-Kosten)
+PLAENE_PRO_TAG = "3"
+
+# Zähler für das Tageslimit. Anlegen: Cloudflare Dashboard -> Storage & Databases -> KV -> "LIMIT"
+# und die ID hier eintragen (oder im Dashboard beim Worker unter Bindings verknüpfen).
+[[kv_namespaces]]
+binding = "LIMIT"
+id = "HIER-KV-ID-EINTRAGEN"
+
+# Geheimer Schlüssel: NICHT hier eintragen, sondern im Dashboard unter
+# Worker -> Settings -> Variables and Secrets -> "ANTHROPIC_API_KEY" (Typ: Secret)

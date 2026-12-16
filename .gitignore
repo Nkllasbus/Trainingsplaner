@@ -1,8 +1,6 @@
 node_modules/
-web/dist/
-functions/venv/
-__pycache__/
-ausgabe/
-.firebase/
+dist/
+.wrangler/
+.dev.vars
 *.log
 .env*

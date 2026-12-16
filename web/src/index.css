@@ -74,3 +74,5 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gruen); bor
 .tabs button { flex: 1; padding: 10px 0 12px; border: 0; background: none; font: inherit; font-size: 1.2rem; color: var(--grau); cursor: pointer; }
 .tabs button span { display: block; font-size: .75rem; margin-top: 2px; }
 .tabs button.aktiv { color: var(--gruen); font-weight: 700; }
+.link-knopf { margin-top: 8px; background: none; border: 0; padding: 0; font: inherit; font-size: .85rem; color: #a33; text-decoration: underline; cursor: pointer; }
+.tabs button:disabled { opacity: .4; }

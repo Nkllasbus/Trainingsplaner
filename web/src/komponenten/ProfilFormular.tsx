@@ -99,7 +99,7 @@ export function ProfilFormular({ onSenden }: Props) {
       </label>
 
       <button className="haupt" disabled={sendet}>{sendet ? "Wird gesendet …" : "Trainingsplan erstellen"}</button>
-      <p className="hinweis">Der Agent recherchiert wissenschaftliche Studien. Das dauert 2–5 Minuten.</p>
+      <p className="hinweis">Der Agent recherchiert wissenschaftliche Studien. Das dauert 2–5 Minuten. Maximal 3 Pläne pro Tag.</p>
     </form>
   );
 }
