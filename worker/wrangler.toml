@@ -11,11 +11,10 @@ ALLOWED_ORIGINS = "https://nkllasbus.github.io,http://localhost:5173"
 # Pläne pro Nutzer und Tag (schützt deine API-Kosten)
 PLAENE_PRO_TAG = "3"
 
-# Zähler für das Tageslimit. Anlegen: Cloudflare Dashboard -> Storage & Databases -> KV -> "LIMIT"
-# und die ID hier eintragen (oder im Dashboard beim Worker unter Bindings verknüpfen).
+# Zähler für das Tageslimit (Cloudflare KV "trainingsplaner-limit")
 [[kv_namespaces]]
 binding = "LIMIT"
-id = "HIER-KV-ID-EINTRAGEN"
+id = "c8dc3a90752f4004ba692948485dcf42"
 
 # Geheimer Schlüssel: NICHT hier eintragen, sondern im Dashboard unter
 # Worker -> Settings -> Variables and Secrets -> "ANTHROPIC_API_KEY" (Typ: Secret)
