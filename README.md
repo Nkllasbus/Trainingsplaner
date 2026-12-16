@@ -33,3 +33,8 @@ firestore.rules            Sicherheitsregeln der Datenbank (in der Firebase Cons
 ## Veröffentlichen
 - Webseite: automatisch bei jeder Änderung in `web/` (GitHub Actions -> GitHub Pages)
 - Worker: automatisch, wenn der Worker in Cloudflare mit diesem Repository verbunden ist (Root: `worker`)
+
+## Einstellungen ändern
+- Pläne pro Tag, erlaubte Webseiten: `worker/wrangler.toml`
+- Regeln für den Agenten (Niveau je Liga, Sprache, Sicherheit): `worker/src/prompts.ts`
+- Erlaubte Studien-Webseiten: `ERLAUBTE_DOMAINS` in `worker/src/agent.ts`
