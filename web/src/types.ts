@@ -48,3 +48,9 @@ export interface GespeicherterPlan {
   ergebnis: Ergebnis;
   erstellt?: { toDate(): Date };
 }
+
+export interface Favorit {
+  id: string;
+  uebung: Uebung;
+  gespeichert?: { toDate(): Date };
+}

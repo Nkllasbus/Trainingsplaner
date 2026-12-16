@@ -1,16 +1,27 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Jeder angemeldete Nutzer darf nur seine eigenen Pläne sehen, anlegen und löschen.
+    function istNutzer(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    // Trainingspläne: jeder sieht, erstellt und löscht nur seine eigenen
     match /nutzer/{uid}/plaene/{planId} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create: if request.auth != null && request.auth.uid == uid
+      allow read, delete: if istNutzer(uid);
+      allow create: if istNutzer(uid)
         && request.resource.data.keys().hasOnly(['profil', 'wochen', 'ergebnis', 'erstellt'])
         && request.resource.data.erstellt == request.time
         && request.resource.data.profil is map
         && request.resource.data.ergebnis is map
         && request.resource.data.wochen is int;
       allow update: if false;
+    }
+
+    // Lieblingsübungen (Herz)
+    match /nutzer/{uid}/favoriten/{favId} {
+      allow read, delete: if istNutzer(uid);
+      allow create, update: if istNutzer(uid)
+        && request.resource.data.keys().hasOnly(['uebung', 'gespeichert'])
+        && request.resource.data.uebung is map
+        && request.resource.data.gespeichert == request.time;
     }
   }
 }

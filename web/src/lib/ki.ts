@@ -1,11 +1,11 @@
 import { auth } from "./firebase";
-import { KI_URL } from "./config";
-import type { Ergebnis, SpielerProfil } from "./types";
+import { KI_URL } from "../config";
+import type { Ergebnis, SpielerProfil } from "../types";
 
 /** Schickt das Profil an den KI-Server und meldet den Fortschritt live zurück. */
 export async function planAnfordern(profil: SpielerProfil, wochen: number, fortschritt: (t: string) => void): Promise<Ergebnis> {
   const token = await auth.currentUser?.getIdToken();
-  if (!token) throw new Error("Nicht angemeldet. Bitte Seite neu laden.");
+  if (!token) throw new Error("Bitte melde dich neu an.");
 
   const res = await fetch(KI_URL, {
     method: "POST",
@@ -17,7 +17,6 @@ export async function planAnfordern(profil: SpielerProfil, wochen: number, forts
     throw new Error(daten.fehler ?? `Server-Fehler (${res.status})`);
   }
 
-  // Antwort kommt Zeile für Zeile: {status}, {ping}, am Ende {ergebnis} oder {fehler}
   const leser = res.body.pipeThrough(new TextDecoderStream()).getReader();
   let puffer = "";
   for (;;) {

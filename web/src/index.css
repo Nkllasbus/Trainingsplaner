@@ -1,78 +1,124 @@
+/* ===== iOS-Designsystem (hell + dunkel, wie die iOS-Systemfarben) ===== */
 :root {
-  --gruen: #0f7a3d; --gruen-dunkel: #0a5a2d; --gruen-hell: #e6f4ec;
-  --text: #16211b; --grau: #5d6b63; --linie: #dfe6e2; --hinter: #f4f7f5; --weiss: #fff;
-  --radius: 14px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--text); background: var(--hinter);
+  --bg: #f2f2f7;            /* systemGroupedBackground */
+  --bg2: #ffffff;           /* secondarySystemGroupedBackground */
+  --bg3: #e5e5ea;
+  --fill: rgba(120, 120, 128, .12);
+  --fill2: rgba(120, 120, 128, .2);
+  --label: #000000;
+  --label2: rgba(60, 60, 67, .6);
+  --label3: rgba(60, 60, 67, .3);
+  --sep: rgba(60, 60, 67, .29);
+  --tint: #007aff;
+  --green: #34c759;
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --yellow: #ffcc00;
+  --bar: rgba(249, 249, 249, .8);
+  --shadow: 0 8px 30px rgba(0, 0, 0, .08);
+  --r: 12px;
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  font-size: 17px;
+  letter-spacing: -.41px;
+  color: var(--label);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg2: #1c1c1e; --bg3: #2c2c2e;
+    --fill: rgba(118, 118, 128, .24); --fill2: rgba(118, 118, 128, .32);
+    --label: #ffffff; --label2: rgba(235, 235, 245, .6); --label3: rgba(235, 235, 245, .3);
+    --sep: rgba(84, 84, 88, .65);
+    --tint: #0a84ff; --green: #30d158; --red: #ff453a; --orange: #ff9f0a; --yellow: #ffd60a;
+    --bar: rgba(22, 22, 24, .8); --shadow: none;
+  }
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
-h1, h2, h3, h4 { margin: 0 0 .4em; line-height: 1.2; }
-p { line-height: 1.5; margin: 0 0 .6em; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+button { font: inherit; color: inherit; letter-spacing: inherit; border: 0; background: none; padding: 0; cursor: pointer; user-select: none; -webkit-user-select: none; }
+input, textarea { font: inherit; letter-spacing: inherit; color: var(--label); }
+a { color: var(--tint); text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
 
-.app { min-height: 100dvh; display: flex; flex-direction: column; }
-/* safe-area: wichtig, wenn die Webseite später als App auf dem iPhone läuft */
-.kopf { background: var(--gruen); color: #fff; padding: calc(18px + env(safe-area-inset-top)) 20px 18px; }
-.kopf h1 { font-size: 1.35rem; }
-.kopf p { margin: 0; opacity: .85; font-size: .9rem; }
-.inhalt { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 16px calc(96px + env(safe-area-inset-bottom)); }
+/* ===== Typografie ===== */
+.large-title { font-size: 34px; font-weight: 700; letter-spacing: .37px; line-height: 41px; }
+.title1 { font-size: 28px; font-weight: 700; letter-spacing: .36px; line-height: 34px; }
+.title2 { font-size: 22px; font-weight: 700; letter-spacing: .35px; }
+.title3 { font-size: 20px; font-weight: 600; letter-spacing: .38px; }
+.headline { font-weight: 600; }
+.subhead { font-size: 15px; letter-spacing: -.24px; }
+.footnote { font-size: 13px; letter-spacing: -.08px; color: var(--label2); }
+.caption { font-size: 12px; color: var(--label2); }
+.sekundaer { color: var(--label2); }
 
-.karte { background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+/* ===== Bildschirme / Navigation ===== */
+.screen { position: absolute; inset: 0; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; }
+.scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.inhalt { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+.navbar { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  min-height: 44px; padding: env(safe-area-inset-top) 8px 0; background: var(--bar); backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid transparent; transition: border-color .2s; }
+.navbar.linie { border-bottom-color: var(--sep); }
+.navbar .mitte { font-weight: 600; text-align: center; white-space: nowrap; }
+.navbar .links { justify-self: start; } .navbar .rechts { justify-self: end; }
+.nav-knopf { color: var(--tint); display: inline-flex; align-items: center; gap: 2px; padding: 10px 8px; font-size: 17px; }
+.nav-knopf svg { width: 12px; height: 21px; }
+.kopf-gross { padding: 6px 16px 10px; }
 
-/* Formular */
-.formular label, .formular fieldset { display: block; margin-bottom: 14px; font-weight: 600; font-size: .92rem; border: 0; padding: 0; }
-.formular legend { padding: 0; margin-bottom: 6px; }
-.formular small { display: block; font-weight: 400; color: var(--grau); margin-top: 4px; }
-input, select, textarea { display: block; width: 100%; margin-top: 6px; padding: 12px; font: inherit; font-weight: 400; font-size: 16px;
-  border: 1px solid var(--linie); border-radius: 10px; background: #fff; color: var(--text); }
-input:focus, select:focus, textarea:focus { outline: 2px solid var(--gruen); border-color: transparent; }
-.zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--linie); background: #fff; font: inherit; font-size: .88rem; cursor: pointer; }
-.chip.an { background: var(--gruen); border-color: var(--gruen); color: #fff; }
-.haupt { width: 100%; padding: 15px; font: inherit; font-weight: 700; font-size: 1rem; color: #fff; background: var(--gruen);
-  border: 0; border-radius: 12px; cursor: pointer; }
-.haupt:disabled { opacity: .6; }
-.hinweis { color: var(--grau); font-size: .85rem; }
+/* ===== Tab-Leiste ===== */
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: space-around;
+  padding: 6px 0 calc(4px + env(safe-area-inset-bottom)); background: var(--bar); backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: .5px solid var(--sep); }
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 500; color: #999; letter-spacing: .1px; }
+.tab svg { width: 26px; height: 26px; }
+.tab.aktiv { color: var(--tint); }
 
-/* Laden */
-.laden { text-align: center; padding: 36px 18px; }
-.spinner { width: 40px; height: 40px; margin: 0 auto 16px; border-radius: 50%; border: 4px solid var(--gruen-hell); border-top-color: var(--gruen); animation: drehen 1s linear infinite; }
-@keyframes drehen { to { transform: rotate(360deg); } }
-.fortschritt { font-weight: 600; color: var(--gruen); }
-.fehler { border-color: #e8b4b4; background: #fff5f5; }
+/* ===== Listen (Inset Grouped) ===== */
+.gruppe-titel { font-size: 13px; color: var(--label2); text-transform: uppercase; padding: 22px 16px 7px; letter-spacing: -.08px; }
+.gruppe { background: var(--bg2); border-radius: var(--r); overflow: hidden; }
+.gruppe-fuss { font-size: 13px; color: var(--label2); padding: 7px 16px 0; }
+.zeile { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 11px 16px; text-align: left; background: var(--bg2); }
+.zeile + .zeile::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: .5px solid var(--sep); }
+.zeile.mit-icon + .zeile.mit-icon::before { left: 58px; }
+.zeile .text { flex: 1; min-width: 0; }
+.zeile .wert { color: var(--label2); }
+.zeile .chevron { color: var(--label3); width: 8px; height: 14px; flex: none; }
+.zeile.gedrueckt { background: var(--bg3); }
+.icon-kachel { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; color: #fff; flex: none; }
+.icon-kachel svg { width: 18px; height: 18px; }
+.haken { color: var(--tint); width: 17px; height: 17px; flex: none; }
 
-/* Plan */
-.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; color: var(--gruen); font-weight: 700; }
-.woche h3 { margin: 22px 4px 10px; }
-.woche h3 span { display: block; font-size: .9rem; font-weight: 400; color: var(--grau); }
-.einheit summary { cursor: pointer; font-size: 1.02rem; padding: 2px 0; }
-.einheit[open] summary { margin-bottom: 12px; }
-.aufwaermen { background: var(--hinter); padding: 10px 12px; border-radius: 10px; font-size: .92rem; }
-.uebung { border-top: 1px solid var(--linie); padding: 14px 0 4px; }
-.uebung-kopf { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
-.uebung h4 { font-size: 1rem; }
-.dosis { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 8px; font-size: .9rem; }
-.dosis span { background: var(--gruen-hell); padding: 4px 10px; border-radius: 8px; }
-.warum { font-size: .9rem; color: var(--grau); }
-.quelle { font-size: .85rem; color: var(--gruen-dunkel); word-break: break-word; }
-.badge { white-space: nowrap; font-size: .72rem; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
-.badge.gruen { background: var(--gruen-hell); color: var(--gruen-dunkel); }
-.badge.gelb { background: #fff4d6; color: #7a5a00; }
-.badge.grau { background: #eceeed; color: var(--grau); }
-.hinweis-box { margin-top: 10px; padding: 10px 12px; background: #fff8e6; border-radius: 10px; font-size: .9rem; }
+/* ===== Knöpfe ===== */
+.knopf { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px; border-radius: 14px;
+  font-weight: 600; font-size: 17px; background: var(--tint); color: #fff; }
+.knopf.grau { background: var(--fill); color: var(--tint); }
+.knopf.schwarz { background: var(--label); color: var(--bg2); }
+.knopf.weiss { background: var(--bg2); color: var(--label); box-shadow: inset 0 0 0 .5px var(--sep); }
+.knopf.rot { background: var(--fill); color: var(--red); }
+.knopf:disabled { background: var(--fill2); color: var(--label3); }
+.knopf svg { width: 20px; height: 20px; }
+.textknopf { color: var(--tint); font-size: 17px; padding: 8px; }
 
-/* Liste */
-.liste { list-style: none; margin: 0; padding: 0; }
-.listeneintrag { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
-.listeneintrag small { color: var(--grau); }
-.status { white-space: nowrap; font-size: .85rem; }
+/* ===== Eingabefelder ===== */
+.feld { width: 100%; height: 50px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--bg2); font-size: 17px; outline: none; }
+.feld::placeholder { color: var(--label3); }
+textarea.feld { height: auto; min-height: 110px; padding: 14px 16px; resize: none; line-height: 1.35; }
+.feld-gruppe { background: var(--bg2); border-radius: 12px; overflow: hidden; }
+.feld-gruppe .feld { border-radius: 0; }
+.feld-gruppe .feld + .feld { border-top: .5px solid var(--sep); }
 
-/* Untere Navigation (wie in einer App) */
-.tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #fff; border-top: 1px solid var(--linie); padding-bottom: env(safe-area-inset-bottom); }
-.tabs button { flex: 1; padding: 10px 0 12px; border: 0; background: none; font: inherit; font-size: 1.2rem; color: var(--grau); cursor: pointer; }
-.tabs button span { display: block; font-size: .75rem; margin-top: 2px; }
-.tabs button.aktiv { color: var(--gruen); font-weight: 700; }
-.link-knopf { margin-top: 8px; background: none; border: 0; padding: 0; font: inherit; font-size: .85rem; color: #a33; text-decoration: underline; cursor: pointer; }
-.tabs button:disabled { opacity: .4; }
+/* ===== Segment-Steuerung ===== */
+.segment { position: relative; display: flex; padding: 2px; border-radius: 9px; background: var(--fill); }
+.segment button { position: relative; flex: 1; height: 28px; font-size: 13px; font-weight: 500; z-index: 1; border-radius: 7px; }
+.segment .pille { position: absolute; inset: 0; border-radius: 7px; background: var(--bg2); box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04); z-index: -1; }
+@media (prefers-color-scheme: dark) { .segment .pille { background: #636366; } }
+
+/* ===== Sonstiges ===== */
+.karte { background: var(--bg2); border-radius: 16px; padding: 16px; }
+.fehler-text { color: var(--red); font-size: 15px; text-align: center; padding: 8px 0; }
+.voll { height: 100%; display: grid; place-items: center; }
+.spinner-ios { width: 28px; height: 28px; }
+.dimmer { position: absolute; inset: 0; background: #000; pointer-events: none; z-index: 1; }
