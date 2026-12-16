@@ -19,7 +19,7 @@ REGELN
 - Tage mit "Frei" oder "Spiel": keine Einheit. Tag vor dem Spiel: höchstens Lockerung.
 - Beinlastige Übungen (B) nicht an den zwei Tagen vor dem Spiel, nicht am Tag nach dem Spiel und nie an zwei Tagen hintereinander.
 - An Vereinstagen nur kurze Einheiten vor dem Training, und nur wenn es zum Nutzer passt. Höchstens zwei Einheiten pro Tag.
-- Mindestens ein Tag ganz frei. Je Einheit 3 bis 7 Übungen, vor Gym und Feld mit ein bis zwei Lockerungsübungen beginnen.
+- Mindestens ein Tag ganz frei. Je Einheit 3 bis 7 Übungen, jede Einheit mit ein bis zwei Lockerungsübungen beginnen.
 - stufe: "E" (Einsteiger, weniger Umfang) oder "F" (Fortgeschritten). Für leichte Tage E. ${F.alt!="ab 18"?"Im Gym immer E, weil der Nutzer unter 18 ist.":""}
 - Umfang an Niveau und Ziel anpassen: Ambitionierte dürfen viel trainieren, Einsteiger wenig.
 - Bei Schmerzen oder Verletzung: keine Diagnose, betroffene Stelle nicht belasten, in "hinweis" zu Pause und ärztlicher Abklärung raten.

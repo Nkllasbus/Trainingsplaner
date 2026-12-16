@@ -1,5 +1,5 @@
 // Oberfläche: Ansichten, Fenster von unten, Bedienung.
-import {X,D,DN,EQ,FOTO} from "./data.js";
+import {X,D,DN,EQ,FOTO,GRUPPEN} from "./data.js";
 import {check,pain} from "./rules.js";
 import {makePlan} from "./ai.js";
 import * as store from "./store.js";
@@ -36,7 +36,7 @@ const views={
   <h3 style="margin-top:8px">Diese Woche ändern</h3>
   <form id="adj" class="card" style="display:grid;gap:10px"><input type="text" id="wish" maxlength="400" aria-label="Änderungswunsch" placeholder="Zum Beispiel: Mittwoch fällt aus"><button class="btn go" ${busy?"disabled":""}>Woche anpassen</button><p class="mut" role="status" id="say" ${msg?"":"hidden"}>${esc(msg)}</p></form>
   <div class="card"><p>${esc(P.begruendung)}</p>${P.hinweis?`<p class="mut" style="margin-top:8px">${esc(P.hinweis)}</p>`:""}</div>`},
- ex(){return `<input type="search" id="q" aria-label="Übung suchen" placeholder="Übung suchen" value="${esc(lib.q)}">${opt("seg","lber",p2(["Fußball","Krafttraining"]),lib.ber)}${opt("chips","lort",p2(lib.ber=="Fußball"?["Alle","Feld","Gym","Lockerung"]:["Alle","Gym","Lockerung"]),lib.ort)}<div id="hits">${hits()}</div>`},
+ ex(){return `<input type="search" id="q" aria-label="Übung suchen" placeholder="Übung suchen" value="${esc(lib.q)}">${opt("seg","lber",p2(["Fußball","Krafttraining"]),lib.ber)}${opt("chips","lort",p2(lib.ber=="Fußball"?["Alle","Gym","Lockerung"]:["Alle",...GRUPPEN,"Lockerung"]),lib.ort)}<div id="hits">${hits()}</div>`},
  stat(){const s=S(),E=store.entry(store.week()),all=E.plan.tage.flat().length,n=Object.values(E.done).filter(d=>d.r).length,L=s.log.slice().reverse();
   return `<div class="card"><small>Diese Woche</small><p class="big">${n} von ${all}</p><p class="mut" style="margin-bottom:12px">Einheiten geschafft</p><div class="bar"><i style="width:${all?n/all*100:0}%"></i></div></div>
   <p class="sec">Letzte Trainings</p>${L.length?`<div class="list">${L.slice(0,30).map(l=>`<div class="row p"><span><b>${esc(l.name)}</b><small>${l.d?new Date(l.d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"short"})+", ":""}${esc(l.r)}</small></span></div>`).join("")}</div>`:'<div class="card mut">Noch kein Training. Öffne im Plan eine Einheit und bewerte sie am Ende.</div>'}`},
@@ -46,7 +46,7 @@ const views={
   <p class="sec">Hinweise</p><div class="card mut"><p>Übungen und Regeln sind noch nicht von einem Trainer geprüft. Trainiere nicht bei Schmerzen.</p><p style="margin-top:8px">Deine Daten liegen nur auf diesem Gerät. Für einen Plan gehen deine Angaben an Claude.</p></div>
   <button class="btn red" data-act="wipe">Alle Daten löschen</button>`}
 };
-const hits=()=>{const q=lib.q.trim().toLowerCase(),r=Object.keys(X).filter(id=>(id[0]=="l"||(lib.ber=="Fußball")==(id[0]!="k"))&&(lib.ort=="Alle"||X[id][1]==lib.ort)&&(!q||(X[id][0]+" "+X[id][4]).toLowerCase().includes(q)));
+const hits=()=>{const q=lib.q.trim().toLowerCase(),r=Object.keys(X).filter(id=>(id[0]=="l"||(lib.ber=="Fußball")==(id[0]!="k"))&&(lib.ort=="Alle"||X[id][1]==lib.ort||(id[0]=="k"&&X[id][4]==lib.ort))&&(!q||(X[id][0]+" "+X[id][4]).toLowerCase().includes(q)));
  return r.length?`<div class="list">${r.map(id=>`<button class="row" data-ex="${id}"><span class="e">${EMO[X[id][1]]}</span><span><b>${X[id][0]}</b><small>${X[id][4]}</small></span>${chev}</button>`).join("")}</div>`:'<div class="card mut">Keine Übung gefunden.</div>'};
 
 const draw=(top)=>{const m=$("main"),y=m.scrollTop,w=$("wish")?.value,foc=document.activeElement?.id;
