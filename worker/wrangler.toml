@@ -5,7 +5,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 # Firebase-Projekt (für die Prüfung der Anmeldung)
-FIREBASE_PROJECT_ID = "trainingsplaner-d1884"
+FIREBASE_PROJECT_ID = "trainingsplaner-4f86a"
 # Webseiten, die den Worker aufrufen dürfen (durch Komma getrennt)
 ALLOWED_ORIGINS = "https://nkllasbus.github.io,http://localhost:5173"
 # Pläne pro Nutzer und Tag (schützt deine API-Kosten)
