@@ -14,7 +14,7 @@ const UEBUNG = {
 const EINHEIT = {
   type: "object", additionalProperties: false,
   required: ["tag", "titel", "aufwaermen", "uebungen", "hinweise"],
-  properties: { tag: str, titel: str, aufwaermen: str, uebungen: { type: "array", items: UEBUNG }, hinweise: str },
+  properties: { tag: { type: "string", enum: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"] }, titel: str, aufwaermen: str, uebungen: { type: "array", items: UEBUNG }, hinweise: str },
 };
 
 export const PLAN_SCHEMA = {

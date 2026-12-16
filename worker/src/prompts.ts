@@ -30,7 +30,10 @@ Regeln:
 - Verwende NUR Übungen, die durch die Recherche-Notizen belegt sind. Jede Übung bekommt genau eine
   Quelle; quelle_url muss exakt eine URL aus der Liste ERLAUBTE QUELLEN sein.
 - Halte dich an das Zeitbudget (Trainingstage und Dauer) und das vorhandene Equipment.
-- Lege die Einheiten auf Tage ohne Mannschaftstraining und nicht direkt vor den Spieltag.
+- Jede Einheit bekommt einen festen Wochentag (Feld "tag"). Lege die Einheiten möglichst auf Tage ohne
+  Mannschaftstraining und nicht auf den Tag vor dem Spieltag. Pro Woche genau so viele Einheiten wie
+  "trainingstage_pro_woche".
+- Titel der Einheit kurz halten (max. 3 Wörter, z. B. "Sprint & Kraft"), damit er in den Kalender passt.
 - Plane steigernd (Progression) über die Wochen.
 - Bei Verletzungen oder Schmerzen: keine Reha-Übungen verordnen, sondern auf Arzt/Physiotherapeut verweisen.
 - Schreibe auf Deutsch, verständlich für Amateurspieler, knapp und konkret.

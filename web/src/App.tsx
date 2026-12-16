@@ -9,7 +9,7 @@ import { Anmelden, AppIcon } from "./screens/Anmelden";
 import { Fragebogen } from "./screens/Fragebogen";
 import { Laden } from "./screens/Laden";
 import { PlanAnsicht } from "./screens/PlanAnsicht";
-import { FavoritenSeite, Plaene, Profil, Start } from "./screens/Tabs";
+import { Lieblinge, Plaene, Profil, Start } from "./screens/Tabs";
 import { TabBar, type Tab } from "./ui/TabBar";
 import { Spinner } from "./ui/Spinner";
 import { federSeite } from "./ui/bewegung";
@@ -18,8 +18,7 @@ import { federSeite } from "./ui/bewegung";
 type Ebene =
   | { typ: "fragebogen"; start?: Partial<Antworten> }
   | { typ: "laden"; antworten: Antworten }
-  | { typ: "plan"; id: string }
-  | { typ: "favoriten" };
+  | { typ: "plan"; id: string };
 
 export default function App() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
@@ -38,7 +37,7 @@ export default function App() {
 }
 
 function Haupt({ user }: { user: User }) {
-  const [tab, setTab] = useState<Tab>("start");
+  const [tab, setTab] = useState<Tab>("woche");
   const [stapel, setStapel] = useState<Ebene[]>([]);
   const [plaene, setPlaene] = useState<GespeicherterPlan[]>([]);
   const [favoriten, setFavoriten] = useState<Favorit[]>([]);
@@ -82,13 +81,14 @@ function Haupt({ user }: { user: User }) {
       <motion.div className="screen" animate={{ x: stapel.length ? "-25%" : 0 }} transition={federSeite}>
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div key={tab} className="screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
-            {tab === "start" && <Start user={user} plaene={plaene} onNeu={() => push({ typ: "fragebogen" })} onPlan={(id) => push({ typ: "plan", id })} />}
-            {tab === "plaene" && <Plaene plaene={plaene} favoriten={favoriten} onPlan={(id) => push({ typ: "plan", id })}
-              onFavoriten={() => push({ typ: "favoriten" })} onNeu={() => push({ typ: "fragebogen" })} />}
-            {tab === "profil" && <Profil user={user} anzahl={plaene.length} />}
+            {tab === "woche" && <Start user={user} plaene={plaene} favoriten={favIds} onFavorit={favorit} onDu={() => setTab("du")}
+              onNeu={() => push({ typ: "fragebogen" })} onPlan={(id) => push({ typ: "plan", id })} />}
+            {tab === "plaene" && <Plaene plaene={plaene} onPlan={(id) => push({ typ: "plan", id })} onNeu={() => push({ typ: "fragebogen" })} />}
+            {tab === "lieblinge" && <Lieblinge favoriten={favoriten} onFavorit={favorit} />}
+            {tab === "du" && <Profil user={user} anzahl={plaene.length} />}
           </motion.div>
         </AnimatePresence>
-        <TabBar aktiv={tab} onWahl={setTab} />
+        <TabBar aktiv={tab} onWahl={setTab} onNeu={() => push({ typ: "fragebogen" })} user={user} />
         <motion.div className="dimmer" style={{ zIndex: 25 }} animate={{ opacity: stapel.length ? 0.12 : 0 }} transition={federSeite} />
       </motion.div>
 
@@ -98,7 +98,6 @@ function Haupt({ user }: { user: User }) {
           if (e.typ === "fragebogen") return <Fragebogen key={key} start={e.start} onAbbrechen={zurueck} onFertig={erstellen} />;
           if (e.typ === "laden") return <Laden key={key} status={status} fehler={fehler}
             onNochmal={() => erstellen(e.antworten)} onSchliessen={alleSchliessen} />;
-          if (e.typ === "favoriten") return <FavoritenSeite key={key} favoriten={favoriten} onFavorit={favorit} onZurueck={zurueck} />;
           const plan = plaene.find((p) => p.id === e.id);
           if (!plan) return <div key={key} className="screen voll" style={{ zIndex: 30 }}><Spinner /></div>;
           return <PlanAnsicht key={key} plan={plan} favoriten={favIds} onFavorit={favorit} onZurueck={zurueck}

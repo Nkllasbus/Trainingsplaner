@@ -20,7 +20,7 @@ export function BestaetigenKnopf({ children, onFertig, disabled }: { children: R
           setTimeout(onFertig, 750);
         }}
         whileTap={fertig || disabled ? undefined : { scale: 0.95 }}
-        animate={fertig ? { width: 56, height: 56, borderRadius: 28, backgroundColor: "var(--green)" } : { width: "100%", height: 50, borderRadius: 14 }}
+        animate={fertig ? { width: 56, height: 56, borderRadius: 28, backgroundColor: "var(--green)" } : { width: "100%", height: 52, borderRadius: 26 }}
         transition={fertig ? federWeich : federKnopf}
         style={{ overflow: "hidden" }}
       >
